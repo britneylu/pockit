@@ -2,12 +2,24 @@
 
 **Your money, wherever you go.**
 
-Pockit is a Flutter personal-finance app for the CS 1635 MPX final project. It combines
-multi-currency expense tracking, currency conversion, and monthly budget settings.
+Pockit is a Flutter personal-finance app. It combines multi-currency expense tracking, currency conversion, and monthly budget settings.
 Home shows a monthly spending summary, animated budget progress, and category spending breakdowns.
 
 The app opens directly into guest mode. An account is optional; signing in enables
 cloud storage and transfers expenses entered during the current guest session.
+
+## Screenshots
+
+These screenshots show Pockit’s localization in English and Simplified Chinese.
+
+| Screen | English | Chinese |
+| --- | --- | --- |
+| Home | <img src="assets/images/screenshots/en_homescreen.png" alt="Home in English" width="240"> | <img src="assets/images/screenshots/zh_homescreen.png" alt="Home in Simplified Chinese" width="240"> |
+| Expenses | <img src="assets/images/screenshots/en_expense_tab.png" alt="Expenses in English" width="240"> | <img src="assets/images/screenshots/zh_expense_tab.png" alt="Expenses in Simplified Chinese" width="240"> |
+| Convert | <img src="assets/images/screenshots/en_convert_tab.png" alt="Convert in English" width="240"> | <img src="assets/images/screenshots/zh_convert_tab.png" alt="Convert in Simplified Chinese" width="240"> |
+| Settings | <img src="assets/images/screenshots/en_settings_tab.png" alt="Settings in English" width="240"> | <img src="assets/images/screenshots/zh_settings_tab.png" alt="Settings in Simplified Chinese" width="240"> |
+| Add Expense | <img src="assets/images/screenshots/en_add_expense.png" alt="Add Expense in English" width="240"> | <img src="assets/images/screenshots/zh_add_expense.png" alt="Add Expense in Simplified Chinese" width="240"> |
+| Account | <img src="assets/images/screenshots/en_profile.png" alt="Account in English" width="240"> | <img src="assets/images/screenshots/zh_profile.png" alt="Account in Simplified Chinese" width="240"> |
 
 ## Features
 
@@ -158,7 +170,7 @@ flowchart LR
   Dashboard --> EVM
   Dashboard --> Budget[BudgetViewModel]
   Dashboard -->|monthly totals| Home
-  AuthUI[AuthScreen / SettingsScreen] --> AuthVM[AuthViewModel]
+  AuthUI[AuthScreen / AccountScreen] --> AuthVM[AuthViewModel]
   AuthVM -->|immutable AuthState| AuthUI
   AuthVM --> AuthService[AuthService / FirebaseAuthService]
   AuthService --> Auth[Firebase Authentication]
@@ -176,6 +188,15 @@ flowchart LR
   Repository --> Guest
   Repository --> CloudRepo
   CloudRepo --> Cloud[users/userId/expenses]
+
+  subgraph Models[Models]
+    Expense[Expense]
+    ExchangeRate[ExchangeRate]
+    Account[Account]
+  end
+  EVM -->|manages| Expense
+  CVM -->|uses| ExchangeRate
+  AuthVM -->|tracks| Account
 ```
 
 Models represent data. ViewModels own validation, state, and async orchestration.
