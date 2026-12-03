@@ -9,21 +9,7 @@ Home shows a monthly spending summary, animated budget progress, and category sp
 The app opens directly into guest mode. An account is optional; signing in enables
 cloud storage and transfers expenses entered during the current guest session.
 
-## Project status
-
-| Phase | Status | Progress |
-| --- | --- | --- |
-| 1 — Foundation | Mostly complete | App theme, folder structure, navigation, and Firebase client configuration are implemented; repository setup and live configuration checks remain |
-| 2 — Currency converter | Implemented | Eight currencies, conversion, swapping, rate dates, validation, loading, and retry |
-| 3 — Expense tracking and accounts | Implemented; device verification remains | Expense CRUD, filters, gestures, Firestore streams, guest transfers, email/password authentication, and Google sign-in |
-| 4 — Dashboard and budget | In progress | Monthly budget settings, preferred entry currency, spending totals, remaining balance, month selection, animated progress, and category breakdowns are implemented |
-| 5 — Polish and localization | In progress | Responsive navigation, branding, English and Chinese localization, automated tests, and budget animations exist; final layout checks remain |
-| 6 — Submission | Planned | Screenshots, final documentation, project archive, and demo video |
-
-“Implemented” describes code in the project, not confirmation that every live Firebase
-setting or device flow has been manually verified.
-
-## Implemented features
+## Features
 
 ### App foundation
 
@@ -44,8 +30,8 @@ setting or device flow has been manually verified.
   Subscriptions, Shopping, Entertainment, Travel, Health, Education, and Other.
 - Category filtering, newest-first ordering, and loading/error/empty states.
 - Swipe-to-delete with confirmation and undo; tap a purchase to edit it.
-- Compact expense rows grouped by US-formatted purchase date, with category icons and
-  original amounts, and USD conversions for foreign purchases.
+- Expense rows grouped by date and weekday, with category icons, original amounts,
+  and USD conversions for foreign purchases.
 - Integer minor-unit storage with currency-aware precision and half-up USD rounding.
 - Saved original amount, converted USD amount, exchange rate, and effective rate date.
 - Description/category-only edits preserve the saved conversion; amount, currency,
@@ -76,42 +62,18 @@ setting or device flow has been manually verified.
 - Transfer retries reuse document IDs to avoid duplicate purchases and stay tied to
   the account that started the transfer.
 
-## Planned implementation
-
 ### Monthly budget and dashboard
 
-- [x] Set and update one recurring monthly budget in USD with validation and saving feedback.
-- [x] Save the budget in Firestore as integer USD cents with live updates.
-- [x] Persist the preferred entry currency in account settings.
-- [x] Keep guest budgets in memory and transfer on sign-in, preserving an existing account budget.
-- [x] Show monthly spending and remaining budget on Home.
-- [x] Show the percentage of budget used with animated progress, over-budget status, and reduced-motion support.
-- [x] Include saved USD conversions in totals for foreign purchases.
-- [x] Show the amount over budget when spending exceeds the limit.
-- [x] Add previous/next month navigation and a shortcut to the current month.
-- [x] Add a category spending ring, totals, percentages, purchase counts, and comparison bars for the selected month.
-- [x] Match category colors across the ring, legend, and expense icons. The ring uses spending shares and works without a budget.
-- [x] Show individual monthly expenses inside the category breakdown when a category is selected.
-- [x] Filter the monthly list by tapping a ring segment or category row; tap again or clear the filter to show all.
-- [x] Animate budget progress when spending, the budget, or the selected month changes.
-- [x] Add the budget repository, ViewModel, Settings form, and owner-only validation rules.
+- Set a monthly USD budget and see spending, remaining balance, and any overage.
+- Browse past months and tap a chart segment or category row to see matching expenses.
+- Guest budgets can transfer at sign-in. An existing account budget takes priority.
+- Choose the default currency for new expenses in Settings.
 
-### Remaining product work
+### Advanced features
 
-- [x] Add a converter action to create an expense from the entered amount and currency.
-- [x] Let users choose the preferred currency for new expense entries while reporting in USD.
-- [x] Replace the Home placeholder with a monthly spending summary.
-- [x] Add monthly budget editing to Settings.
-- [x] Add the preferred entry currency to Settings.
-- [x] Add account-only custom expense categories to Settings.
-- [x] Add persistent English and Simplified Chinese localization.
-- [x] Expand loading, empty, and error coverage for budget/dashboard features.
-- [x] Create the final app icon and launch screen.
-- [ ] Check contrast, larger text, small screens, and landscape layouts.
-- [ ] Manually verify Google authentication, guest transfers, and cloud sync on target platforms.
-
-Historical exchange rates, receipt scanning, bank connections, category-specific
-budgets, and multiple reporting currencies are outside the current MVP scope.
+- **Gestures:** Swipe an expense to delete it, with confirmation and undo.
+- **Localization:** Switch between English and Simplified Chinese in Settings. Pockit
+  saves the selection on the device and uses `intl` to format dates and amounts.
 
 ## Run the app
 
@@ -241,20 +203,17 @@ edits to the same expense currently use last-write-wins behavior.
 
 ## Testing and validation
 
-Latest recorded checks: **73 Flutter tests passed**, `flutter analyze` reported no
-issues, and the iOS property-list files passed syntax validation. The Firestore rule
-smoke tests passed in local emulators. These checks do not replace manual
-Google OAuth or live-device testing.
+The focused Flutter suite has **41 passing tests** and includes both widget tests
+and ViewModel unit tests. Firestore rules have a separate local emulator smoke test.
 
 ```sh
 flutter analyze
 flutter test
 ```
 
-The suite uses fake services and covers navigation, form validation, conversion,
-swapping, failures/retries, currency precision, stored conversions, expense CRUD and
-undo, live updates, account isolation, listener cleanup, guest sessions/transfers,
-Google sign-in/cancellation, and Firestore document mapping.
+The suite uses fake services to cover expense editing and swipe-to-delete with undo,
+budget and dashboard states, currency conversion, account isolation, guest transfers,
+language persistence, and landscape navigation.
 
 For security-rule testing, install the Firebase CLI and use Python 3 and a Java
 version supported by the Firebase emulators:
