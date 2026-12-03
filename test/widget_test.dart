@@ -59,6 +59,27 @@ void main() {
     expect(find.text('Make room for your goals.'), findsOneWidget);
   });
 
+  testWidgets('landscape navigation can scroll to settings', (tester) async {
+    await tester.binding.setSurfaceSize(const Size(860, 340));
+    addTearDown(() => tester.binding.setSurfaceSize(null));
+    await tester.pumpWidget(
+      PockitApp(
+        budgetRepositoryFactory: (_) => MemoryBudgetRepository(),
+        currencyService: FakeCurrencyService(),
+        authService: FakeAuthService(),
+        expenseRepositoryFactory: (_) => MemoryExpenseRepository(),
+      ),
+    );
+    await tester.pumpAndSettle();
+    expect(find.byType(NavigationRail), findsOneWidget);
+    expect(tester.takeException(), isNull);
+    await tester.ensureVisible(find.text('Settings'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Settings'));
+    await tester.pumpAndSettle();
+    expect(find.text('Make room for your goals.'), findsOneWidget);
+  });
+
   testWidgets('converter calculates and swaps currencies', (tester) async {
     await openConverter(tester, FakeCurrencyService());
     await tester.enterText(find.byKey(const Key('amount')), '100');

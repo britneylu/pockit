@@ -1,6 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 
 import '../models/currency.dart';
+import '../l10n/app_localizations.dart';
 
 // show currencies with a compact sign code and name layout
 class CurrencyDropdown extends StatelessWidget {
@@ -32,6 +33,7 @@ class CurrencyDropdown extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final colors = Theme.of(context).colorScheme;
+    final text = context.l10n;
     return DropdownButtonFormField<Currency>(
       // rebuild the field when its selected currency changes
       key: fieldKey ?? ValueKey('$label-${value.code}'),
@@ -67,7 +69,7 @@ class CurrencyDropdown extends StatelessWidget {
                   const SizedBox(width: 8),
                   Expanded(
                     child: Text(
-                      '${currency.code} · ${currency.label}',
+                      '${currency.code} · ${text.currencyName(currency)}',
                       maxLines: 1,
                       overflow: TextOverflow.ellipsis,
                     ),

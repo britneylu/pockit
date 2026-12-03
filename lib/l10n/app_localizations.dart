@@ -20,6 +20,11 @@ class AppLocalizations {
 
   bool get isChinese => locale.languageCode == 'zh';
 
+  // translate the currency name while keeping its code universal
+  String currencyName(Currency currency) => isChinese
+      ? _zh['currency.${currency.code}'] ?? currency.label
+      : currency.label;
+
   // replace named values inside translated messages
   String text(String key, [Map<String, Object> values = const {}]) {
     var result = (isChinese ? _zh : _en)[key] ?? _en[key] ?? key;
@@ -43,6 +48,12 @@ class AppLocalizations {
 
   // format dates for the active language
   String get _formatLocale => isChinese ? 'zh_CN' : 'en_US';
+
+  // show the weekday in expense groups where the year is already visible
+  String expenseGroupDate(DateTime value) => DateFormat(
+    isChinese ? 'M月d日 EEEE' : 'MM/dd EEEE',
+    _formatLocale,
+  ).format(value);
 
   String date(DateTime value) => DateFormat(
     isChinese ? 'y年M月d日' : 'MM/dd/yyyy',
@@ -226,6 +237,7 @@ class AppLocalizations {
     'converter.note': 'Frankfurter rates may vary from your bank.',
     'account.title': 'Account',
     'account.syncing': 'Syncing changes',
+    'account.loading': 'Loading account data',
     'account.syncIssue': 'Sync needs attention',
     'account.syncOn': 'Cloud sync on',
     'account.savedCount': '{count} {label} saved',
@@ -258,6 +270,14 @@ class AppLocalizations {
 
   // match every english key with simplified chinese text
   static const _zh = <String, String>{
+    'currency.USD': '美元',
+    'currency.EUR': '欧元',
+    'currency.GBP': '英镑',
+    'currency.JPY': '日元',
+    'currency.KRW': '韩元',
+    'currency.CAD': '加拿大元',
+    'currency.AUD': '澳大利亚元',
+    'currency.CNY': '人民币',
     'chart.total': '总支出',
     'chart.empty': '暂无支出',
     'chart.emptyLabel': '暂无支出',
@@ -284,8 +304,8 @@ class AppLocalizations {
     'retryTransfer': '重试传输',
     'transferFailed': '访客支出传输失败，请保持应用开启并重试',
     'transferSaving': '正在将 {count} 笔访客支出保存到您的账户…',
-    'home.title': '无论去哪里，都能掌握每一笔钱',
-    'home.subtitle': '清楚了解本月的收支情况',
+    'home.title': '随时掌握每一笔',
+    'home.subtitle': '本月支出一目了然',
     'home.spent': '本月已支出',
     'home.expenseCount': '{count} 笔支出',
     'home.expense': '笔支出',
@@ -316,7 +336,7 @@ class AppLocalizations {
     'monthly.clearFilter': '清除分类筛选',
     'monthly.empty': '本月暂无支出',
     'monthly.emptyCategory': '本月暂无{category}支出',
-    'settings.title': '为你的目标留出空间',
+    'settings.title': '为目标留点余地',
     'settings.subtitle': '设置预算和偏好',
     'settings.guest': '访客模式',
     'settings.guestNote': '访客支出仅临时保存，登录后会转移到账户',
@@ -350,7 +370,7 @@ class AppLocalizations {
     'settings.savingCategories': '正在保存自定义分类',
     'settings.retryCategorySave': '重试保存分类',
     'category.Housing': '住房',
-    'category.Groceries': '杂货',
+    'category.Groceries': '超市',
     'category.Dining': '餐饮',
     'category.Transportation': '交通',
     'category.Bills': '账单',
@@ -374,8 +394,8 @@ class AppLocalizations {
     'done': '完成',
     'delete': '删除',
     'retry': '重试',
-    'expenses.title': '每一笔消费，都清清楚楚',
-    'expenses.subtitle': '保留原始货币，并显示统一的美元金额',
+    'expenses.title': '每笔花费都清楚',
+    'expenses.subtitle': '查看原币与美元金额',
     'expenses.deleteTitle': '删除这笔支出？',
     'expenses.deleted': '支出已删除',
     'expenses.deleteError': '无法删除，请重试',
@@ -396,8 +416,8 @@ class AppLocalizations {
     'expenseForm.saveError': '无法保存，请重试',
     'expenseForm.saving': '正在保存…需要网络连接',
     'expenseForm.save': '保存支出',
-    'converter.title': '探索世界的更多可能',
-    'converter.subtitle': '出发前先查看货币汇率',
+    'converter.title': '出发前，先换算',
+    'converter.subtitle': '随时查看最新汇率',
     'converter.amount': '金额',
     'converter.amountHint': '输入金额',
     'converter.from': '从',
@@ -413,6 +433,7 @@ class AppLocalizations {
     'converter.note': 'Frankfurter 汇率可能与银行汇率不同',
     'account.title': '账户',
     'account.syncing': '正在同步更改',
+    'account.loading': '正在加载账户数据',
     'account.syncIssue': '同步需要处理',
     'account.syncOn': '云端同步已开启',
     'account.savedCount': '已保存 {count} 笔支出',

@@ -18,6 +18,8 @@ void main() {
 
     expect(english.date(date), '12/03/2026');
     expect(chinese.date(date), '2026年12月3日');
+    expect(english.expenseGroupDate(date), '12/03 Thursday');
+    expect(chinese.expenseGroupDate(date), '12月3日 星期四');
     expect(english.month(date), 'December 2026');
     expect(chinese.month(date), '2026年12月');
     expect(english.amount(123456, Currency.usd), '1,234.56');

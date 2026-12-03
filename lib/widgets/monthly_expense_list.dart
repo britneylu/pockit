@@ -57,7 +57,12 @@ class MonthlyExpenseList extends StatelessWidget {
             Semantics(
               liveRegion: true,
               child: Text(
-                '${expenses.length} ${expenses.length == 1 ? 'expense' : 'expenses'}',
+                text.text('home.expenseCount', {
+                  'count': expenses.length,
+                  'label': text.text(
+                    expenses.length == 1 ? 'home.expense' : 'home.expenses',
+                  ),
+                }),
                 style: theme.textTheme.bodySmall,
               ),
             ),

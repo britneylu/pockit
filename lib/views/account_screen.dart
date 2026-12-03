@@ -8,7 +8,14 @@ import '../viewmodels/expenses_viewmodel.dart';
 
 // keep account details and sign out controls outside settings
 class AccountScreen extends StatelessWidget {
-  const AccountScreen({super.key});
+  const AccountScreen({
+    super.key,
+    required this.onExpenses,
+    required this.onSettings,
+  });
+
+  final VoidCallback onExpenses;
+  final VoidCallback onSettings;
 
   @override
   Widget build(BuildContext context) {
@@ -20,7 +27,13 @@ class AccountScreen extends StatelessWidget {
         expenses.saving ||
         budget.saving ||
         budget.currencySaving ||
+        budget.categorySaving ||
         budget.transferring;
+    final loading =
+        expenses.loading ||
+        budget.loading ||
+        budget.currencyLoading ||
+        budget.categoryLoading;
     // show when cloud data needs another attempt
     final syncIssue =
         expenses.error != null ||
@@ -28,6 +41,8 @@ class AccountScreen extends StatelessWidget {
         budget.saveError != null ||
         budget.currencyLoadError != null ||
         budget.currencySaveError != null ||
+        budget.categoryLoadError != null ||
+        budget.categorySaveError != null ||
         budget.transferError != null;
     final theme = Theme.of(context);
     final text = context.l10n;
@@ -43,6 +58,8 @@ class AccountScreen extends StatelessWidget {
                 const Center(
                   child: CircleAvatar(
                     radius: 34,
+                    backgroundColor: Color(0xFFE5E5E5),
+                    foregroundColor: Color(0xFF525252),
                     child: Icon(Icons.person_outline, size: 34),
                   ),
                 ),
@@ -63,7 +80,7 @@ class AccountScreen extends StatelessWidget {
                       child: Row(
                         children: [
                           Icon(
-                            saving
+                            saving || loading
                                 ? Icons.sync
                                 : syncIssue
                                 ? Icons.cloud_off_outlined
@@ -82,27 +99,53 @@ class AccountScreen extends StatelessWidget {
                                       ? text.text('account.syncing')
                                       : syncIssue
                                       ? text.text('account.syncIssue')
+                                      : loading
+                                      ? text.text('account.loading')
                                       : text.text('account.syncOn'),
                                   style: theme.textTheme.titleSmall,
                                 ),
                                 const SizedBox(height: 2),
-                                Text(
-                                  text.text('account.savedCount', {
-                                    'count': expenses.expenses.length,
-                                    'label': text.text(
-                                      expenses.expenses.length == 1
-                                          ? 'home.expense'
-                                          : 'home.expenses',
-                                    ),
-                                  }),
-                                  style: theme.textTheme.bodySmall,
-                                ),
+                                if (!expenses.loading && expenses.error == null)
+                                  Text(
+                                    text.text('account.savedCount', {
+                                      'count': expenses.expenses.length,
+                                      'label': text.text(
+                                        expenses.expenses.length == 1
+                                            ? 'home.expense'
+                                            : 'home.expenses',
+                                      ),
+                                    }),
+                                    style: theme.textTheme.bodySmall,
+                                  ),
                               ],
                             ),
                           ),
                         ],
                       ),
                     ),
+                  ),
+                ),
+                const SizedBox(height: 12),
+                // open the existing tabs from account shortcuts
+                Card(
+                  margin: EdgeInsets.zero,
+                  clipBehavior: Clip.antiAlias,
+                  child: Column(
+                    children: [
+                      ListTile(
+                        leading: const Icon(Icons.receipt_long_outlined),
+                        title: Text(text.text('home.viewExpenses')),
+                        trailing: const Icon(Icons.chevron_right),
+                        onTap: onExpenses,
+                      ),
+                      const Divider(height: 1, indent: 16, endIndent: 16),
+                      ListTile(
+                        leading: const Icon(Icons.settings_outlined),
+                        title: Text(text.text('settings')),
+                        trailing: const Icon(Icons.chevron_right),
+                        onTap: onSettings,
+                      ),
+                    ],
                   ),
                 ),
                 if (auth.state.error != null)

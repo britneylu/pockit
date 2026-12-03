@@ -17,15 +17,17 @@ class LanguageSettingsCard extends StatelessWidget {
       margin: const EdgeInsets.only(bottom: 12),
       child: Padding(
         padding: const EdgeInsets.all(16),
-        child: Row(
+        // let the selector wrap on narrow screens or with larger text
+        child: Wrap(
+          alignment: WrapAlignment.spaceBetween,
+          crossAxisAlignment: WrapCrossAlignment.center,
+          spacing: 12,
+          runSpacing: 4,
           children: [
-            Expanded(
-              child: Text(
-                text.text('language'),
-                style: Theme.of(context).textTheme.titleMedium,
-              ),
+            Text(
+              text.text('language'),
+              style: Theme.of(context).textTheme.titleMedium,
             ),
-            const SizedBox(width: 12),
             SegmentedButton<String>(
               key: const Key('languageSelector'),
               segments: [

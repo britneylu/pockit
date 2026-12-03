@@ -143,7 +143,7 @@ class ExpensesScreen extends StatelessWidget {
               child: Semantics(
                 header: true,
                 child: Text(
-                  text.date(group.date),
+                  text.expenseGroupDate(group.date),
                   key: ValueKey('expenseDate-${formatUsDate(group.date)}'),
                   style: Theme.of(context).textTheme.labelLarge?.copyWith(
                     color: Theme.of(context).colorScheme.onSurfaceVariant,

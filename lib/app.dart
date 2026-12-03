@@ -258,7 +258,16 @@ class _PockitShellState extends State<PockitShell> {
                   onPressed: () => Navigator.push(
                     context,
                     MaterialPageRoute<void>(
-                      builder: (_) => const AccountScreen(),
+                      builder: (routeContext) => AccountScreen(
+                        onExpenses: () {
+                          Navigator.pop(routeContext);
+                          _select(1);
+                        },
+                        onSettings: () {
+                          Navigator.pop(routeContext);
+                          _select(3);
+                        },
+                      ),
                     ),
                   ),
                   tooltip: text.text('profile'),
@@ -302,6 +311,8 @@ class _PockitShellState extends State<PockitShell> {
                     ? Row(
                         children: [
                           NavigationRail(
+                            // keep every destination reachable in landscape
+                            scrollable: true,
                             selectedIndex: _index,
                             onDestinationSelected: _select,
                             labelType: NavigationRailLabelType.all,

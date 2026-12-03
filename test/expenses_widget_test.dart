@@ -2,7 +2,7 @@ import 'package:pockit/repositories/budget_repository.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:pockit/app.dart';
-import 'package:pockit/core/date_format.dart';
+import 'package:intl/intl.dart';
 import 'package:pockit/models/expense.dart';
 import 'package:pockit/models/currency.dart';
 
@@ -105,10 +105,16 @@ void main() {
       await tester.pumpAndSettle();
       await tester.tap(find.text('Expenses'));
       await tester.pumpAndSettle();
-      expect(find.text(formatUsDate(later)), findsOneWidget);
+      expect(
+        find.text(DateFormat('MM/dd EEEE', 'en_US').format(later)),
+        findsOneWidget,
+      );
       await tester.scrollUntilVisible(find.text('Dinner'), 150);
       await tester.pumpAndSettle();
-      expect(find.text(formatUsDate(earlier)), findsOneWidget);
+      expect(
+        find.text(DateFormat('MM/dd EEEE', 'en_US').format(earlier)),
+        findsOneWidget,
+      );
       expect(find.byType(Card), findsNothing);
       expect(find.byTooltip('Edit expense'), findsNothing);
       expect(find.byTooltip('Delete expense'), findsNothing);
