@@ -1,7 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 
 import '../core/category_style.dart';
-import '../core/money.dart';
 import '../models/currency.dart';
 import '../models/expense.dart';
 import '../l10n/app_localizations.dart';
@@ -94,7 +93,7 @@ class MonthlyExpenseList extends StatelessWidget {
                           style: theme.textTheme.titleSmall,
                         ),
                         Text(
-                          '${formatMinor(expense.amountMinor, expense.currency)} ${expense.currency.code}',
+                          '${text.amount(expense.amountMinor, expense.currency)} ${expense.currency.code}',
                           style: theme.textTheme.titleSmall?.copyWith(
                             fontWeight: FontWeight.w700,
                           ),
@@ -115,7 +114,7 @@ class MonthlyExpenseList extends StatelessWidget {
                         ),
                         if (expense.currency != Currency.usd)
                           Text(
-                            '${formatMinor(expense.amountUsdMinor, Currency.usd)} USD',
+                            '${text.amount(expense.amountUsdMinor, Currency.usd)} USD',
                             style: theme.textTheme.bodySmall,
                           ),
                       ],

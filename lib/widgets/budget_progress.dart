@@ -1,5 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 
+import '../l10n/app_localizations.dart';
+
 // animate the fill while keeping the true percentage visible above the limit
 class BudgetProgress extends StatelessWidget {
   const BudgetProgress({super.key, required this.usage, this.leading});
@@ -9,20 +11,25 @@ class BudgetProgress extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
+    final text = context.l10n;
     final over = usage > 1;
     final color = over ? theme.colorScheme.error : theme.colorScheme.primary;
     final percent = (usage * 100)
         .toStringAsFixed(1)
         .replaceFirst(RegExp(r'\.0$'), '');
     final status = over
-        ? 'Over budget'
+        ? text.text('budget.over')
         : usage == 1
-        ? 'Budget reached'
-        : 'Within budget';
+        ? text.text('budget.reached')
+        : text.text('budget.within');
+    final used = text.text('budget.used', {'percent': percent});
     final reducedMotion = MediaQuery.disableAnimationsOf(context);
     final progress = Semantics(
-      label: 'Monthly budget usage',
-      value: '$percent percent used, ${status.toLowerCase()}',
+      label: text.text('budget.usage'),
+      value: text.text('budget.usageLabel', {
+        'percent': percent,
+        'status': status.toLowerCase(),
+      }),
       liveRegion: true,
       child: ExcludeSemantics(
         child: Column(
@@ -32,7 +39,7 @@ class BudgetProgress extends StatelessWidget {
               Align(
                 alignment: Alignment.centerRight,
                 child: Text(
-                  '$percent% used',
+                  used,
                   key: const Key('budgetPercentage'),
                   style: theme.textTheme.titleSmall?.copyWith(
                     fontWeight: FontWeight.w700,
@@ -101,7 +108,7 @@ class BudgetProgress extends StatelessWidget {
                 child: Align(
                   alignment: Alignment.centerRight,
                   child: Text(
-                    '$percent% used',
+                    used,
                     key: const Key('budgetPercentage'),
                     style: theme.textTheme.titleSmall?.copyWith(
                       fontWeight: FontWeight.w700,

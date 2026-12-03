@@ -141,6 +141,7 @@ hot reload. macOS, Linux, and Windows are not configured Firebase targets.
 | `material_ui`, `cupertino_ui` | Flutter 3.50 Material and Cupertino interface libraries |
 | `shared_preferences` | Saves the selected interface language on the device |
 | `flutter_localizations` | Supplies localized Flutter controls and date-picker text |
+| `intl` | Formats dates, month names, and displayed amounts in English and Simplified Chinese |
 | `flutter_launcher_icons`, `flutter_native_splash` | Native app icon and launch screen generation |
 | `flutter_test`, `flutter_lints` | Automated testing and static analysis |
 

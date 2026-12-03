@@ -1,6 +1,8 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:pockit/app.dart';
+import 'package:pockit/l10n/app_localizations.dart';
+import 'package:pockit/models/currency.dart';
 import 'package:pockit/repositories/budget_repository.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
@@ -8,6 +10,20 @@ import 'helpers/fake_auth_service.dart';
 import 'helpers/memory_expense_repository.dart';
 
 void main() {
+  test('intl formats dates and currency precision for both languages', () async {
+    const delegate = AppLocalizationsDelegate();
+    final english = await delegate.load(const Locale('en'));
+    final chinese = await delegate.load(const Locale('zh'));
+    final date = DateTime(2026, 12, 3);
+
+    expect(english.date(date), '12/03/2026');
+    expect(chinese.date(date), '2026年12月3日');
+    expect(english.month(date), 'December 2026');
+    expect(chinese.month(date), '2026年12月');
+    expect(english.amount(123456, Currency.usd), '1,234.56');
+    expect(chinese.amount(1234, Currency.jpy), '1,234');
+  });
+
   testWidgets('language selection changes the app and stays saved', (
     tester,
   ) async {

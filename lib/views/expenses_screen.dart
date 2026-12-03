@@ -2,7 +2,6 @@ import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
 
 import '../core/date_format.dart';
-import '../core/money.dart';
 import '../l10n/app_localizations.dart';
 import '../models/expense.dart';
 import '../viewmodels/expenses_viewmodel.dart';
@@ -25,7 +24,7 @@ class ExpensesScreen extends StatelessWidget {
       builder: (context) => AlertDialog(
         title: Text(text.text('expenses.deleteTitle')),
         content: Text(
-          '${formatMinor(expense.amountMinor, expense.currency)} ${expense.currency.code} · ${expense.category}',
+          '${text.amount(expense.amountMinor, expense.currency)} ${expense.currency.code} · ${text.category(expense.category)}',
         ),
         actions: [
           TextButton(

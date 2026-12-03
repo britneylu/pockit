@@ -193,7 +193,7 @@ class _ExpenseFormState extends State<ExpenseForm> {
                       const SizedBox(height: 12),
                       Text(
                         text.text('expenseForm.savedRate', {
-                          'amount': formatMinor(
+                          'amount': text.amount(
                             widget.expense!.amountUsdMinor,
                             Currency.usd,
                           ),

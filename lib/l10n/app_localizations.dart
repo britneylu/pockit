@@ -1,4 +1,9 @@
 import 'package:flutter/widgets.dart';
+import 'package:intl/date_symbol_data_local.dart';
+import 'package:intl/intl.dart';
+
+import '../core/money.dart';
+import '../models/currency.dart';
 
 // provide the two supported interface languages
 class AppLocalizations {
@@ -37,32 +42,44 @@ class AppLocalizations {
   }
 
   // format dates for the active language
-  String date(DateTime value) => isChinese
-      ? '${value.year}年${value.month}月${value.day}日'
-      : '${value.month.toString().padLeft(2, '0')}/${value.day.toString().padLeft(2, '0')}/${value.year}';
+  String get _formatLocale => isChinese ? 'zh_CN' : 'en_US';
+
+  String date(DateTime value) => DateFormat(
+    isChinese ? 'y年M月d日' : 'MM/dd/yyyy',
+    _formatLocale,
+  ).format(value);
 
   // format month headings for the active language
-  String month(DateTime value) => isChinese
-      ? '${value.year}年${value.month}月'
-      : '${_months[value.month - 1]} ${value.year}';
+  String month(DateTime value) => DateFormat.yMMMM(_formatLocale).format(value);
 
-  static const _months = [
-    'January',
-    'February',
-    'March',
-    'April',
-    'May',
-    'June',
-    'July',
-    'August',
-    'September',
-    'October',
-    'November',
-    'December',
-  ];
+  String monthName(int month) =>
+      DateFormat.MMMM(_formatLocale).format(DateTime(2000, month));
+
+  String number(num value, int decimals) => NumberFormat.decimalPatternDigits(
+    locale: _formatLocale,
+    decimalDigits: decimals,
+  ).format(value);
+
+  // localize the display while keeping editable amounts in plain decimal form
+  String amount(int minor, Currency currency) =>
+      number(num.parse(formatMinor(minor, currency)), currency.decimals);
 
   // store english interface text by stable keys
   static const _en = <String, String>{
+    'chart.total': 'Total spent',
+    'chart.empty': 'No spending\nyet',
+    'chart.emptyLabel': 'No spending yet',
+    'chart.label': 'Category spending chart',
+    'chart.totalLabel': '{amount} USD total spending',
+    'chart.share': '{percent}% of spending · {count}',
+    'chart.shareLabel':
+        '{category}, {amount} USD, {percent} percent of spending, {count}',
+    'budget.used': '{percent}% used',
+    'budget.usage': 'Monthly budget usage',
+    'budget.usageLabel': '{percent} percent used, {status}',
+    'budget.over': 'Over budget',
+    'budget.reached': 'Budget reached',
+    'budget.within': 'Within budget',
     'language': 'Language',
     'english': 'English',
     'chinese': '简体中文',
@@ -241,6 +258,19 @@ class AppLocalizations {
 
   // match every english key with simplified chinese text
   static const _zh = <String, String>{
+    'chart.total': '总支出',
+    'chart.empty': '暂无支出',
+    'chart.emptyLabel': '暂无支出',
+    'chart.label': '分类支出图',
+    'chart.totalLabel': '总支出 {amount} 美元',
+    'chart.share': '占支出 {percent}% · {count}',
+    'chart.shareLabel': '{category}，{amount} 美元，占支出 {percent}%，{count}',
+    'budget.used': '已用 {percent}%',
+    'budget.usage': '每月预算使用情况',
+    'budget.usageLabel': '已用 {percent}%，{status}',
+    'budget.over': '已超出预算',
+    'budget.reached': '已达到预算上限',
+    'budget.within': '预算内',
     'language': '语言',
     'english': 'English',
     'chinese': '简体中文',
@@ -453,8 +483,10 @@ class AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {
 
   @override
   // load the text bundle for the locale selected by material app
-  Future<AppLocalizations> load(Locale locale) async =>
-      AppLocalizations(locale);
+  Future<AppLocalizations> load(Locale locale) async {
+    await initializeDateFormatting();
+    return AppLocalizations(locale);
+  }
 
   @override
   bool shouldReload(AppLocalizationsDelegate old) => false;

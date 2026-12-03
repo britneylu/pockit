@@ -2,6 +2,7 @@ import 'package:pockit/repositories/budget_repository.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:pockit/app.dart';
+import 'package:pockit/core/date_format.dart';
 import 'package:pockit/models/expense.dart';
 import 'package:pockit/models/currency.dart';
 
@@ -85,10 +86,14 @@ void main() {
         description: id,
         date: date,
       );
+      // keep the fixture in the month the expenses tab opens to
+      final now = DateTime.now();
+      final earlier = DateTime(now.year, now.month);
+      final later = DateTime(now.year, now.month, 2);
       repo.expenses = [
-        expense('Coffee', DateTime(2026, 11, 14, 8)),
-        expense('Lunch', DateTime(2026, 11, 14, 12)),
-        expense('Dinner', DateTime(2026, 11, 13)),
+        expense('Coffee', later.add(const Duration(hours: 8))),
+        expense('Lunch', later.add(const Duration(hours: 12))),
+        expense('Dinner', earlier),
       ];
       await tester.pumpWidget(
         PockitApp(
@@ -100,10 +105,10 @@ void main() {
       await tester.pumpAndSettle();
       await tester.tap(find.text('Expenses'));
       await tester.pumpAndSettle();
-      expect(find.text('11/14/2026'), findsOneWidget);
+      expect(find.text(formatUsDate(later)), findsOneWidget);
       await tester.scrollUntilVisible(find.text('Dinner'), 150);
       await tester.pumpAndSettle();
-      expect(find.text('11/13/2026'), findsOneWidget);
+      expect(find.text(formatUsDate(earlier)), findsOneWidget);
       expect(find.byType(Card), findsNothing);
       expect(find.byTooltip('Edit expense'), findsNothing);
       expect(find.byTooltip('Delete expense'), findsNothing);

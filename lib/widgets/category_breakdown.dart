@@ -1,6 +1,5 @@
 import 'package:material_ui/material_ui.dart';
 
-import '../core/money.dart';
 import '../core/category_style.dart';
 import 'category_donut.dart';
 import '../models/category_spending.dart';
@@ -20,6 +19,20 @@ class CategoryBreakdown extends StatelessWidget {
   final String? selectedCategory;
   final ValueChanged<String>? onCategorySelected;
   final Widget? selectedContent;
+
+  // share the percentage and expense count across both chart labels
+  Map<String, Object> _shareValues(
+    AppLocalizations text,
+    CategorySpending item,
+  ) => {
+    'percent': text.number(item.share * 100, 1),
+    'count': text.text('home.expenseCount', {
+      'count': item.expenseCount,
+      'label': text.text(
+        item.expenseCount == 1 ? 'home.expense' : 'home.expenses',
+      ),
+    }),
+  };
 
   @override
   Widget build(BuildContext context) {
@@ -71,10 +84,11 @@ class CategoryBreakdown extends StatelessWidget {
               onTap: onCategorySelected == null
                   ? null
                   : () => onCategorySelected!(category.category),
-              label:
-                  '${category.category}, ${formatMinor(category.amountUsdMinor, Currency.usd)} USD, '
-                  '${(category.share * 100).toStringAsFixed(1)} percent of spending, '
-                  '${category.expenseCount} ${category.expenseCount == 1 ? 'expense' : 'expenses'}',
+              label: text.text('chart.shareLabel', {
+                ..._shareValues(text, category),
+                'category': text.category(category.category),
+                'amount': text.amount(category.amountUsdMinor, Currency.usd),
+              }),
               child: ExcludeSemantics(
                 child: InkWell(
                   key: ValueKey('categoryFilter-${category.category}'),
@@ -128,7 +142,7 @@ class CategoryBreakdown extends StatelessWidget {
                               ],
                             ),
                             Text(
-                              '${formatMinor(category.amountUsdMinor, Currency.usd)} USD',
+                              '${text.amount(category.amountUsdMinor, Currency.usd)} USD',
                               key: ValueKey(
                                 'categoryAmount-${category.category}',
                               ),
@@ -149,8 +163,10 @@ class CategoryBreakdown extends StatelessWidget {
                         ),
                         const SizedBox(height: 6),
                         Text(
-                          '${(category.share * 100).toStringAsFixed(1)}% of spending · '
-                          '${category.expenseCount} ${category.expenseCount == 1 ? 'expense' : 'expenses'}',
+                          text.text(
+                            'chart.share',
+                            _shareValues(text, category),
+                          ),
                           style: theme.textTheme.bodySmall?.copyWith(
                             color: theme.colorScheme.onSurfaceVariant,
                           ),

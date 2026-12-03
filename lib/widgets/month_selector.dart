@@ -139,10 +139,7 @@ class _MonthYearDialogState extends State<_MonthYearDialog> {
     final years = [for (var year = _firstYear; year <= _lastYear; year++) year];
     final text = context.l10n;
     final monthNames = [
-      for (var month = 1; month <= 12; month++)
-        text.isChinese
-            ? '$month月'
-            : text.month(DateTime(2000, month)).split(' ').first,
+      for (var month = 1; month <= 12; month++) text.monthName(month),
     ];
     return AlertDialog(
       title: Text(text.text('chooseMonthYear')),

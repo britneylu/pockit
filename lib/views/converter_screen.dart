@@ -108,7 +108,7 @@ class ConverterScreen extends StatelessWidget {
                     Semantics(
                       liveRegion: true,
                       child: Text(
-                        '${result.toStringAsFixed(state.to.decimals)} ${state.to.code}',
+                        '${text.number(result, state.to.decimals)} ${state.to.code}',
                         key: const Key('conversionResult'),
                         style: Theme.of(context).textTheme.headlineLarge,
                       ),
@@ -125,7 +125,7 @@ class ConverterScreen extends StatelessWidget {
                     Text(
                       state.from == state.to
                           ? text.text('converter.noExchange')
-                          : '1 ${state.from.code} = ${quote.rate.toStringAsFixed(6)} ${state.to.code} · ${text.date(quote.date)}',
+                          : '1 ${state.from.code} = ${text.number(quote.rate, 6)} ${state.to.code} · ${text.date(quote.date)}',
                       style: Theme.of(context).textTheme.bodySmall?.copyWith(
                         color: Theme.of(context).colorScheme.onSurfaceVariant,
                       ),

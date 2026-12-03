@@ -4,7 +4,7 @@ import 'package:flutter/foundation.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../core/category_style.dart';
-import '../core/money.dart';
+import '../l10n/app_localizations.dart';
 import '../models/category_spending.dart';
 import '../models/currency.dart';
 
@@ -26,13 +26,14 @@ class CategoryDonut extends StatelessWidget {
       0,
       (sum, category) => sum + category.amountUsdMinor,
     );
-    final amount = formatMinor(total, Currency.usd);
+    final text = context.l10n;
+    final amount = text.amount(total, Currency.usd);
     final theme = Theme.of(context);
     return Semantics(
-      label: 'Category spending chart',
+      label: text.text('chart.label'),
       value: categories.isEmpty
-          ? 'No spending yet'
-          : '$amount USD total spending',
+          ? text.text('chart.emptyLabel')
+          : text.text('chart.totalLabel', {'amount': amount}),
       child: ExcludeSemantics(
         child: LayoutBuilder(
           builder: (context, constraints) {
@@ -84,13 +85,13 @@ class CategoryDonut extends StatelessWidget {
                             children: [
                               if (categories.isEmpty)
                                 Text(
-                                  'No spending\nyet',
+                                  text.text('chart.empty'),
                                   textAlign: TextAlign.center,
                                   style: theme.textTheme.titleMedium,
                                 )
                               else ...[
-                                const Text(
-                                  'Total spent',
+                                Text(
+                                  text.text('chart.total'),
                                   textAlign: TextAlign.center,
                                 ),
                                 const SizedBox(height: 6),

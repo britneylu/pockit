@@ -2,7 +2,6 @@ import 'package:material_ui/material_ui.dart';
 import 'package:flutter/semantics.dart';
 
 import '../core/category_style.dart';
-import '../core/money.dart';
 import '../l10n/app_localizations.dart';
 import '../models/currency.dart';
 import '../models/expense.dart';
@@ -54,7 +53,7 @@ class ExpenseListItem extends StatelessWidget {
       crossAxisAlignment: CrossAxisAlignment.end,
       children: [
         Text(
-          '${formatMinor(expense.amountMinor, expense.currency)} ${expense.currency.code}',
+          '${text.amount(expense.amountMinor, expense.currency)} ${expense.currency.code}',
           textAlign: TextAlign.right,
           style: theme.textTheme.bodyLarge?.copyWith(
             fontSize: 15,
@@ -67,7 +66,7 @@ class ExpenseListItem extends StatelessWidget {
             message:
                 '1 ${expense.currency.code} = ${expense.exchangeRate} USD\n${text.text('expenses.rateDate', {'date': text.date(expense.rateDate)})}',
             child: Text(
-              '≈ ${formatMinor(expense.amountUsdMinor, Currency.usd)} USD',
+              '≈ ${text.amount(expense.amountUsdMinor, Currency.usd)} USD',
               textAlign: TextAlign.right,
               style: theme.textTheme.bodySmall?.copyWith(
                 color: colors.onSurfaceVariant,

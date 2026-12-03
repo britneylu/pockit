@@ -88,7 +88,7 @@ class _BudgetSettingsCardState extends State<BudgetSettingsCard> {
                   Text(
                     state.amountMinor == null
                         ? text.text('settings.noBudget')
-                        : '${formatMinor(state.amountMinor!, Currency.usd)} USD',
+                        : '${text.amount(state.amountMinor!, Currency.usd)} USD',
                     style: theme.textTheme.bodySmall,
                   ),
                 ],

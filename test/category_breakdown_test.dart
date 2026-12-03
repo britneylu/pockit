@@ -79,6 +79,6 @@ void main() {
       ),
     );
     expect(tester.takeException(), isNull);
-    expect(find.text('1000000.00 USD'), findsOneWidget);
+    expect(find.text('1,000,000.00 USD'), findsOneWidget);
   });
 }

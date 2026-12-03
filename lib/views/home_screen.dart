@@ -1,7 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
 
-import '../core/money.dart';
 import '../l10n/app_localizations.dart';
 import '../models/currency.dart';
 import '../viewmodels/dashboard_viewmodel.dart';
@@ -21,7 +20,6 @@ class HomeScreen extends StatelessWidget {
   final VoidCallback onExpenses;
   final VoidCallback onSettings;
   final VoidCallback onConvert;
-  String _money(int minor) => '${formatMinor(minor, Currency.usd)} USD';
 
   @override
   Widget build(BuildContext context) {
@@ -44,7 +42,7 @@ class HomeScreen extends StatelessWidget {
           children: [
             Flexible(
               child: Text(
-                _money(state.budgetMinor ?? 0),
+                '${text.amount(state.budgetMinor ?? 0, Currency.usd)} USD',
                 key: const Key('monthlyLimit'),
                 style: theme.textTheme.titleMedium?.copyWith(
                   fontWeight: FontWeight.w600,
@@ -128,7 +126,7 @@ class HomeScreen extends StatelessWidget {
                   Semantics(
                     liveRegion: true,
                     child: Text(
-                      _money(state.spentMinor),
+                      '${text.amount(state.spentMinor, Currency.usd)} USD',
                       key: const Key('monthlySpent'),
                       style: theme.textTheme.headlineLarge?.copyWith(
                         color: theme.colorScheme.primary,
@@ -199,7 +197,7 @@ class HomeScreen extends StatelessWidget {
                         Semantics(
                           liveRegion: true,
                           child: Text(
-                            _money(remaining.abs()),
+                            '${text.amount(remaining.abs(), Currency.usd)} USD',
                             key: const Key('monthlyRemaining'),
                             style: theme.textTheme.titleLarge?.copyWith(
                               color: remaining < 0
