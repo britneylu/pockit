@@ -13,6 +13,7 @@ class LanguageSettingsCard extends StatelessWidget {
     // highlight the language currently used by material app
     final locale = Localizations.localeOf(context).languageCode;
     final text = context.l10n;
+    final model = context.watch<LocaleViewModel>();
     return Card(
       margin: const EdgeInsets.only(bottom: 12),
       child: Padding(
@@ -36,10 +37,11 @@ class LanguageSettingsCard extends StatelessWidget {
               ],
               selected: {locale == 'zh' ? 'zh' : 'en'},
               // send the selected language to persistent app state
-              onSelectionChanged: (selection) => context
-                  .read<LocaleViewModel>()
-                  .select(Locale(selection.first)),
+              onSelectionChanged: model.saving
+                  ? null
+                  : (selection) => model.select(Locale(selection.first)),
             ),
+            if (model.saveFailed) Text(text.text('language.saveError')),
           ],
         ),
       ),

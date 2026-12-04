@@ -47,7 +47,12 @@ class PockitApp extends StatelessWidget {
         create: (_) => AuthViewModel(authService ?? FirebaseAuthService()),
       ),
       // load the saved interface language for every account
-      ChangeNotifierProvider(create: (_) => LocaleViewModel()..load()),
+      ChangeNotifierProvider(
+        create: (context) => LocaleViewModel(
+          context.read<AuthViewModel>(),
+          budgetRepositoryFactory ?? (id) => FirestoreBudgetRepository(id),
+        )..load(),
+      ),
       ChangeNotifierProvider(
         lazy: false,
         create: (context) => BudgetViewModel(

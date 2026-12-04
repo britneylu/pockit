@@ -77,6 +77,7 @@ class AppLocalizations {
 
   // store english interface text by stable keys
   static const _en = <String, String>{
+    'language.saveError': 'Couldn’t save language. Select it again to retry.',
     'chart.total': 'Total spent',
     'chart.empty': 'No spending\nyet',
     'chart.emptyLabel': 'No spending yet',
@@ -270,6 +271,7 @@ class AppLocalizations {
 
   // match every english key with simplified chinese text
   static const _zh = <String, String>{
+    'language.saveError': '无法保存语言，请重新选择。',
     'currency.USD': '美元',
     'currency.EUR': '欧元',
     'currency.GBP': '英镑',

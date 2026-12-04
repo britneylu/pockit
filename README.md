@@ -85,7 +85,8 @@ These screenshots show Pockit’s localization in English and Simplified Chinese
 
 - **Gestures:** Swipe an expense to delete it, with confirmation and undo.
 - **Localization:** Switch between English and Simplified Chinese in Settings. Pockit
-  saves the selection on the device and uses `intl` to format dates and amounts.
+  syncs the selection through Firestore for signed-in users, saves guest selections
+  on the device, and uses `intl` to format dates and amounts.
 
 ## Run the app
 
@@ -113,7 +114,7 @@ hot reload. macOS, Linux, and Windows are not configured Firebase targets.
 | `google_sign_in` | Native Google account authentication |
 | `cupertino_icons` | iOS-style icon library |
 | `material_ui`, `cupertino_ui` | Flutter 3.50 Material and Cupertino interface libraries |
-| `shared_preferences` | Saves the selected interface language on the device |
+| `shared_preferences` | Saves the guest interface language on the device |
 | `flutter_localizations` | Supplies localized Flutter controls and date-picker text |
 | `intl` | Formats dates, month names, and displayed amounts in English and Simplified Chinese |
 | `flutter_launcher_icons`, `flutter_native_splash` | Native app icon and launch screen generation |
@@ -224,7 +225,7 @@ edits to the same expense currently use last-write-wins behavior.
 
 ## Testing and validation
 
-The focused Flutter suite has **41 passing tests** and includes both widget tests
+The focused Flutter suite has **42 passing tests** and includes both widget tests
 and ViewModel unit tests. Firestore rules have a separate local emulator smoke test.
 
 ```sh

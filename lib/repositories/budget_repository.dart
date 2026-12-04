@@ -18,6 +18,8 @@ abstract interface class BudgetRepository {
   Future<void> savePreferredCurrency(Currency currency);
   // save custom categories without replacing other settings
   Future<void> saveCustomCategories(List<String> categories);
+  Stream<String?> watchLanguage();
+  Future<void> saveLanguage(String code);
   // import a guest budget only when no account budget exists
   Future<int> saveIfUnset(int amountMinor);
 }
@@ -31,6 +33,20 @@ class FirestoreBudgetRepository implements BudgetRepository {
           .collection('settings')
           .doc('preferences');
   final DocumentReference<Map<String, dynamic>> _document;
+
+  @override
+  Stream<String?> watchLanguage() => _document
+      .snapshots()
+      .map((snapshot) => snapshot.data()?['interfaceLanguage'] as String?)
+      .distinct();
+
+  @override
+  // merge the language into the existing account preferences
+  Future<void> saveLanguage(String code) => _document.set({
+    'interfaceLanguage': code,
+    'reportingCurrency': 'USD',
+    'updatedAt': FieldValue.serverTimestamp(),
+  }, SetOptions(merge: true));
 
   @override
   // watch cloud budget changes from other sessions
@@ -100,6 +116,24 @@ class FirestoreBudgetRepository implements BudgetRepository {
 
 // keep guest settings in memory for the current session
 class MemoryBudgetRepository implements BudgetRepository {
+  String? _language;
+  final _languageListeners = <MultiStreamController<String?>>{};
+
+  @override
+  Stream<String?> watchLanguage() => Stream.multi((listener) {
+    _languageListeners.add(listener);
+    listener.add(_language);
+    listener.onCancel = () => _languageListeners.remove(listener);
+  });
+
+  @override
+  Future<void> saveLanguage(String code) async {
+    _language = code;
+    for (final listener in _languageListeners) {
+      listener.add(code);
+    }
+  }
+
   // keep guest values only for the current app session
   int? amountMinor;
   Currency preferredCurrency = Currency.usd;

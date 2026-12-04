@@ -53,8 +53,11 @@ service cloud.firestore {
       allow create, update: if owner(userId)
         // require shared fields and reject unknown settings
         && request.resource.data.keys().hasAll(['reportingCurrency', 'updatedAt'])
-        && request.resource.data.keys().hasAny(['monthlyBudgetMinor', 'preferredEntryCurrency', 'customCategories'])
-        && request.resource.data.keys().hasOnly(['monthlyBudgetMinor', 'preferredEntryCurrency', 'customCategories', 'reportingCurrency', 'updatedAt'])
+        && request.resource.data.keys().hasAny(['monthlyBudgetMinor', 'preferredEntryCurrency', 'customCategories', 'interfaceLanguage'])
+        && request.resource.data.keys().hasOnly(['monthlyBudgetMinor', 'preferredEntryCurrency', 'customCategories', 'interfaceLanguage', 'reportingCurrency', 'updatedAt'])
+        // accept only supported interface languages
+        && (!request.resource.data.keys().hasAny(['interfaceLanguage'])
+          || request.resource.data.interfaceLanguage in ['en', 'zh'])
         // validate the budget only when it exists
         && (!request.resource.data.keys().hasAny(['monthlyBudgetMinor'])
           || (request.resource.data.monthlyBudgetMinor is int
