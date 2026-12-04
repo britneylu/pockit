@@ -45,6 +45,8 @@ class ExpensesScreen extends StatelessWidget {
     messenger.hideCurrentSnackBar();
     messenger.showSnackBar(
       SnackBar(
+        // allow the undo banner to expire even though it has an action
+        persist: false,
         content: Text(
           text.text(success ? 'expenses.deleted' : 'expenses.deleteError'),
         ),

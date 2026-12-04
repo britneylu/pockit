@@ -70,6 +70,17 @@ void main() {
     await tester.tap(find.text('Undo'));
     await tester.pumpAndSettle();
     expect(repo.expenses.single.description, 'Lunch');
+    await tester.ensureVisible(find.byType(Dismissible));
+    await tester.pumpAndSettle();
+    await tester.drag(find.byType(Dismissible), const Offset(-600, 0));
+    await tester.pumpAndSettle();
+    await tester.tap(find.widgetWithText(FilledButton, 'Delete'));
+    await tester.pumpAndSettle();
+    expect(find.text('Undo'), findsOneWidget);
+    await tester.pump(const Duration(seconds: 5));
+    await tester.pumpAndSettle();
+    expect(find.text('Undo'), findsNothing);
+    expect(repo.expenses, isEmpty);
   });
   testWidgets(
     'purchases share date headings and open editing by tapping a row',
