@@ -8,13 +8,19 @@ Home shows a monthly spending summary, animated budget progress, and category sp
 The app opens directly into guest mode. An account is optional; signing in enables
 cloud storage and transfers expenses entered during the current guest session.
 
+## App icon
+
+| Icon | Design |
+| --- | --- |
+| <img src="assets/images/screenshots/pockit_app_icon_rounded.png" alt="Pockit app icon" width="256"> | The **wallet** represents tracking everyday purchases. Its silhouette forms a lowercase **p** for Pockit. The **globe** reflects spending across countries and currencies, and the **coin** ties the design back to money. |
+
 ## Screenshots
 
-These screenshots show Pockit’s localization in English and Simplified Chinese.
+The Home GIFs and screenshots show Pockit in English and Simplified Chinese.
 
 | Screen | English | Chinese |
 | --- | --- | --- |
-| Home | <img src="assets/images/screenshots/en_homescreen.png" alt="Home in English" width="240"> | <img src="assets/images/screenshots/zh_homescreen.png" alt="Home in Simplified Chinese" width="240"> |
+| Home | <img src="assets/images/screenshots/en_homescreen.gif" alt="Home in English" width="240"> | <img src="assets/images/screenshots/zh_homescreen.gif" alt="Home in Simplified Chinese" width="240"> |
 | Expenses | <img src="assets/images/screenshots/en_expense_tab.png" alt="Expenses in English" width="240"> | <img src="assets/images/screenshots/zh_expense_tab.png" alt="Expenses in Simplified Chinese" width="240"> |
 | Convert | <img src="assets/images/screenshots/en_convert_tab.png" alt="Convert in English" width="240"> | <img src="assets/images/screenshots/zh_convert_tab.png" alt="Convert in Simplified Chinese" width="240"> |
 | Settings | <img src="assets/images/screenshots/en_settings_tab.png" alt="Settings in English" width="240"> | <img src="assets/images/screenshots/zh_settings_tab.png" alt="Settings in Simplified Chinese" width="240"> |
@@ -65,7 +71,7 @@ These screenshots show Pockit’s localization in English and Simplified Chinese
 ### Accounts and guest mode
 
 - Email/password registration and sign-in.
-- Google sign-in on the account screen, using native mobile authentication or a Web popup.
+- Google sign-in on the sign-in screen, using native mobile authentication or a web popup.
 - Password reset, session restoration, sign-out, and readable authentication errors.
 - Account changes clear the previous account's screens, forms, and expense subscriptions.
 - Guest expenses stay in memory without disk or cloud writes before authentication.
@@ -98,7 +104,9 @@ flutter pub get
 flutter run -d chrome
 ```
 
-For mobile, start an iOS simulator or Android emulator and select it with `flutter run`.
+For mobile, start an iOS simulator or Android emulator, then run
+`flutter devices` and `flutter run -d <device-id>`. Android is configured in the
+repository. An Android build and device run have yet to be verified.
 Fully stop and rebuild after adding native plugins; ordinary Dart UI changes can use
 hot reload. macOS, Linux, and Windows are not configured Firebase targets.
 
@@ -113,55 +121,28 @@ hot reload. macOS, Linux, and Windows are not configured Firebase targets.
 | `cloud_firestore` | Per-account expense storage and live updates |
 | `google_sign_in` | Native Google account authentication |
 | `cupertino_icons` | iOS-style icon library |
-| `material_ui`, `cupertino_ui` | Flutter 3.50 Material and Cupertino interface libraries |
+| `material_ui`, `cupertino_ui` | Material and Cupertino widgets |
 | `shared_preferences` | Saves the guest interface language on the device |
 | `flutter_localizations` | Supplies localized Flutter controls and date-picker text |
 | `intl` | Formats dates, month names, and displayed amounts in English and Simplified Chinese |
 | `flutter_launcher_icons`, `flutter_native_splash` | Native app icon and launch screen generation |
 | `flutter_test`, `flutter_lints` | Automated testing and static analysis |
 
-## Firebase setup and checks
+## Firebase setup
 
-1. Enable Email/Password and Google in Firebase Authentication.
-2. Create the default Cloud Firestore database.
-3. Publish the contents of [firestore.rules](firestore.rules) in the Firestore Console's
-   Rules tab, or review the rules and deploy them with:
+Pockit uses Firebase Authentication for accounts and Cloud Firestore for expenses
+and preferences. To connect your own Firebase project, run `flutterfire configure`,
+enable Email/Password and Google sign-in, and create the default Firestore database.
+Deploy the rules in [firestore.rules](firestore.rules) to enable owner-only
+access to expenses and preferences, including language sync.
 
-   ```sh
-   firebase deploy --only firestore:rules --project pockit-90b0e
-   ```
+```sh
+firebase deploy --only firestore:rules --project YOUR_PROJECT_ID
+```
 
-4. Start the app, create an account, and add a USD expense. Check
-   `users/{your Firebase UID}/expenses/{expenseId}` in Firestore.
-5. Sign out and back in to verify persistence. Use another account to verify isolation,
-   and another app window with the same account to verify live updates.
-6. Add expenses as a guest, then sign in to verify they transfer successfully.
-
-Rules allow the owning account to read/delete its expenses. Creates/updates also
-validate field names, amount bounds, supported currencies, categories, description
-length, dates, and the server-generated update timestamp. Other paths remain denied;
-budget and preferred-currency validation rules are included. Local rule files do not change
-the live database until published.
-
-Firebase client configuration files contain app identifiers, not administrative
-credentials. Never commit service-account credentials. Run `flutterfire configure`
-to regenerate client options when changing projects or adding platforms.
-
-### Google sign-in setup
-
-The native client files have been refreshed and the iOS OAuth client ID and callback
-URL scheme are configured in `ios/Runner/Info.plist`.
-
-- **iOS:** Fully rebuild the app and verify the actual Google account chooser and callback.
-- **Android:** Register the signing certificate SHA-1 for each build type in Firebase
-  Project settings → Your apps → Android app → Add fingerprint, and refresh
-  `android/app/google-services.json` if needed.
-- **Web:** Verify the hostname, including localhost for local testing, is in Firebase
-  Authentication's authorized domains and that the browser permits sign-in popups.
-
-References: [Firebase federated authentication](https://firebase.google.com/docs/auth/flutter/federated-auth),
-[Google sign-in iOS setup](https://pub.dev/packages/google_sign_in_ios),
-[Google sign-in Android setup](https://pub.dev/packages/google_sign_in_android).
+For Google sign-in, configure the OAuth callback URL scheme on iOS. On Android,
+register the signing certificate's SHA-1 and refresh `android/app/google-services.json`.
+On the web, add your hostname to Firebase Authentication's authorized domains.
 
 ## Architecture
 
@@ -175,7 +156,7 @@ flowchart LR
   AuthVM -->|immutable AuthState| AuthUI
   AuthVM --> AuthService[AuthService / FirebaseAuthService]
   AuthService --> Auth[Firebase Authentication]
-  AuthVM --> Transfer[GuestTransferViewModel]
+  Transfer[GuestTransferViewModel] -->|observes| AuthVM
   Transfer --> Guest[GuestExpenseRepository]
   Transfer --> CloudRepo[FirestoreExpenseRepository]
   Converter[ConverterScreen] --> CVM[ConverterViewModel]
