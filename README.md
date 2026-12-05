@@ -16,15 +16,16 @@ cloud storage and transfers expenses entered during the current guest session.
 
 ## Screenshots
 
-The Home GIFs and screenshots show Pockit in English and Simplified Chinese.
+The GIFs and screenshots show Pockit in English and Simplified Chinese.
 
 | Screen | English | Chinese |
 | --- | --- | --- |
 | Home | <img src="assets/images/screenshots/en_homescreen.gif" alt="Home in English" width="240"> | <img src="assets/images/screenshots/zh_homescreen.gif" alt="Home in Simplified Chinese" width="240"> |
-| Expenses | <img src="assets/images/screenshots/en_expense_tab.png" alt="Expenses in English" width="240"> | <img src="assets/images/screenshots/zh_expense_tab.png" alt="Expenses in Simplified Chinese" width="240"> |
-| Convert | <img src="assets/images/screenshots/en_convert_tab.png" alt="Convert in English" width="240"> | <img src="assets/images/screenshots/zh_convert_tab.png" alt="Convert in Simplified Chinese" width="240"> |
-| Settings | <img src="assets/images/screenshots/en_settings_tab.png" alt="Settings in English" width="240"> | <img src="assets/images/screenshots/zh_settings_tab.png" alt="Settings in Simplified Chinese" width="240"> |
+| Expenses | <img src="assets/images/screenshots/en_expenses_tab.gif" alt="Expenses in English" width="240"> | <img src="assets/images/screenshots/zh_expenses_tab.gif" alt="Expenses in Simplified Chinese" width="240"> |
+| Convert | <img src="assets/images/screenshots/en_convert_tab.gif" alt="Convert in English" width="240"> | <img src="assets/images/screenshots/zh_convert_tab.gif" alt="Convert in Simplified Chinese" width="240"> |
+| Settings | <img src="assets/images/screenshots/en_settings_tab.gif" alt="Settings in English" width="240"> | <img src="assets/images/screenshots/zh_settings_tab.gif" alt="Settings in Simplified Chinese" width="240"> |
 | Add Expense | <img src="assets/images/screenshots/en_add_expense.png" alt="Add Expense in English" width="240"> | <img src="assets/images/screenshots/zh_add_expense.png" alt="Add Expense in Simplified Chinese" width="240"> |
+| Sign in | <img src="assets/images/screenshots/en_sign_in.png" alt="Sign in in English" width="240"> | <img src="assets/images/screenshots/zh_sign_in.png" alt="Sign in in Simplified Chinese" width="240"> |
 | Account | <img src="assets/images/screenshots/en_profile.png" alt="Account in English" width="240"> | <img src="assets/images/screenshots/zh_profile.png" alt="Account in Simplified Chinese" width="240"> |
 
 ## Features
