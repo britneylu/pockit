@@ -140,6 +140,9 @@ class AppLocalizations {
     'monthly.empty': 'No expenses this month.',
     'monthly.emptyCategory': 'No {category} expenses this month.',
     'settings.title': 'Make room for your goals.',
+    'settings.privacyPolicy': 'Privacy Policy',
+    'settings.privacyOpenError':
+        'Couldn’t open the privacy policy. Please try again.',
     'settings.subtitle': 'Set your budget and preferences.',
     'settings.guest': 'Guest mode',
     'settings.guestNote':
@@ -342,6 +345,8 @@ class AppLocalizations {
     'monthly.empty': '本月暂无支出',
     'monthly.emptyCategory': '本月暂无{category}支出',
     'settings.title': '为目标留点余地',
+    'settings.privacyPolicy': '隐私政策',
+    'settings.privacyOpenError': '无法打开隐私政策，请重试。',
     'settings.subtitle': '设置预算和偏好',
     'settings.guest': '访客模式',
     'settings.guestNote': '访客支出仅临时保存，登录后会转移到账户',

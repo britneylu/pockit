@@ -39,6 +39,7 @@ dependencies:
   provider: ^6.1.5+1
   intl: ^0.20.3
   http: ^1.6.0
+  url_launcher: ^6.3.3
   shared_preferences: ^2.5.6
   # keep firebase compatible with the native google sign in sdk
   firebase_core: 4.15.2

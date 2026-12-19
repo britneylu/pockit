@@ -1,5 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
+import 'package:url_launcher/url_launcher.dart';
 
 import '../viewmodels/auth_viewmodel.dart';
 import '../l10n/app_localizations.dart';
@@ -11,10 +12,39 @@ import '../widgets/language_settings_card.dart';
 // show budget and default currency settings
 class SettingsScreen extends StatelessWidget {
   const SettingsScreen({super.key});
+
+  static final _privacyPolicyUrl = Uri.https(
+    'github.com',
+    '/britneylu/pockit/blob/main/PRIVACY.md',
+  );
+
+  // open the public policy and show feedback if the browser cannot open it
+  Future<void> _openPrivacyPolicy(BuildContext context) async {
+    try {
+      if (await launchUrl(
+        _privacyPolicyUrl,
+        mode: LaunchMode.externalApplication,
+      )) {
+        return;
+      }
+    } catch (_) {
+      // the same message covers platform errors and unavailable browsers
+    }
+    if (!context.mounted) return;
+    ScaffoldMessenger.of(context).showSnackBar(
+      SnackBar(content: Text(context.l10n.text('settings.privacyOpenError'))),
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
     final auth = context.watch<AuthViewModel>();
     final text = context.l10n;
+    final privacyPolicy = TextButton.icon(
+      onPressed: () => _openPrivacyPolicy(context),
+      icon: const Icon(Icons.open_in_new, size: 16),
+      label: Text(text.text('settings.privacyPolicy')),
+    );
     // explain guest storage without requiring an account
     if (auth.state.account == null) {
       return ListView(
@@ -35,6 +65,7 @@ class SettingsScreen extends StatelessWidget {
           // keep guest preferences in memory only
           const PreferredCurrencyCard(),
           const LanguageSettingsCard(),
+          Center(child: privacyPolicy),
         ],
       );
     }
@@ -54,6 +85,7 @@ class SettingsScreen extends StatelessWidget {
         // custom categories are available only for signed in accounts
         const CustomCategoriesCard(),
         const LanguageSettingsCard(),
+        Center(child: privacyPolicy),
       ],
     );
   }
