@@ -120,6 +120,37 @@ void main() {
     expect(find.text('Your money, wherever you go.'), findsOneWidget);
     expect(second.listeners, 0);
   });
+  testWidgets(
+    'account deletion requires confirmation and returns to guest mode',
+    (tester) async {
+      final auth = FakeAuthService();
+      await tester.pumpWidget(
+        PockitApp(
+          budgetRepositoryFactory: (_) => MemoryBudgetRepository(),
+          authService: auth,
+          expenseRepositoryFactory: (_) => MemoryExpenseRepository(),
+        ),
+      );
+      await tester.pumpAndSettle();
+      await tester.tap(find.byKey(const Key('profileButton')));
+      await tester.pumpAndSettle();
+      final delete = find.widgetWithText(TextButton, 'Delete account');
+      await tester.drag(find.byType(ListView).last, const Offset(0, -240));
+      await tester.pumpAndSettle();
+      await tester.tap(delete);
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('Cancel'));
+      await tester.pumpAndSettle();
+      expect(auth.deletionCalls, 0);
+      await tester.tap(delete);
+      await tester.pumpAndSettle();
+      await tester.tap(find.widgetWithText(FilledButton, 'Delete account'));
+      await tester.pumpAndSettle();
+      expect(auth.deletionCalls, 1);
+      expect(find.byKey(const Key('signInButton')), findsOneWidget);
+    },
+  );
+
   testWidgets('google button works with empty email and password', (
     tester,
   ) async {

@@ -145,6 +145,23 @@ For Google sign-in, configure the OAuth callback URL scheme on iOS. On Android,
 register the signing certificate's SHA-1 and refresh `android/app/google-services.json`.
 On the web, add your hostname to Firebase Authentication's authorized domains.
 
+### Account deletion
+
+Signed-in users can find Delete account at the bottom of the Account screen. Deploy both functions
+to enable deletion. Cloud Functions deployment requires a Firebase project on the
+Blaze plan.
+
+```sh
+npm install --prefix functions
+firebase deploy --only functions:deleteAccount,functions:purgeDeletedAccount --project YOUR_PROJECT_ID
+flutter run
+```
+
+With a disposable test account, verify that deletion removes its Firebase Auth
+record and its expenses and settings under `users/{uid}`. The callable function
+cleans up Firestore before deleting the login, and the Auth trigger retries
+cleanup if any data remains.
+
 ## Architecture
 
 ```mermaid
@@ -207,7 +224,7 @@ edits to the same expense currently use last-write-wins behavior.
 
 ## Testing and validation
 
-The focused Flutter suite has **42 passing tests** and includes both widget tests
+The focused Flutter suite has **43 passing tests** and includes both widget tests
 and ViewModel unit tests. Firestore rules have a separate local emulator smoke test.
 
 ```sh

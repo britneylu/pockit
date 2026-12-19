@@ -167,18 +167,70 @@ class AccountScreen extends StatelessWidget {
                   icon: const Icon(Icons.logout),
                   label: Text(
                     text.text(
-                      auth.state.busy
-                          ? 'account.signingOut'
-                          : 'account.signOut',
+                      auth.state.busy ? 'auth.wait' : 'account.signOut',
                     ),
                   ),
                 ),
+                if (auth.state.account != null) ...[
+                  const SizedBox(height: 20),
+                  const Divider(height: 1),
+                  const SizedBox(height: 8),
+                  Center(
+                    child: TextButton(
+                      style: TextButton.styleFrom(
+                        foregroundColor: theme.colorScheme.error,
+                      ),
+                      onPressed: auth.state.busy || saving
+                          ? null
+                          : () => _confirmDelete(context, auth),
+                      child: Text(text.text('account.delete')),
+                    ),
+                  ),
+                ],
               ],
             ),
           ),
         ),
       ),
     );
+  }
+
+  // confirm the account and its synced data before requesting deletion
+  Future<void> _confirmDelete(BuildContext context, AuthViewModel auth) async {
+    final accountId = auth.state.account?.id;
+    final text = context.l10n;
+    final confirmed = await showDialog<bool>(
+      context: context,
+      builder: (dialogContext) => AlertDialog(
+        icon: Icon(
+          Icons.warning_amber_rounded,
+          color: Theme.of(dialogContext).colorScheme.error,
+        ),
+        title: Text(text.text('account.deleteTitle')),
+        content: Text(text.text('account.deleteWarning')),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.pop(dialogContext, false),
+            child: Text(text.text('cancel')),
+          ),
+          FilledButton(
+            style: FilledButton.styleFrom(
+              backgroundColor: Theme.of(dialogContext).colorScheme.error,
+              foregroundColor: Theme.of(dialogContext).colorScheme.onError,
+            ),
+            onPressed: () => Navigator.pop(dialogContext, true),
+            child: Text(text.text('account.delete')),
+          ),
+        ],
+      ),
+    );
+    // apply the confirmation only to the account shown in the dialog
+    if (confirmed == true &&
+        context.mounted &&
+        accountId != null &&
+        auth.state.account?.id == accountId) {
+      await auth.deleteAccount();
+    }
   }
 
   // confirm before ending the current account session

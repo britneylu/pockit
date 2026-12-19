@@ -1,7 +1,10 @@
+import 'dart:convert';
+
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart';
 import 'package:google_sign_in/google_sign_in.dart';
+import 'package:http/http.dart' as http;
 
 import '../models/account.dart';
 
@@ -12,6 +15,7 @@ abstract interface class AuthService {
   Future<void> signIn(String email, String password);
   Future<void> register(String email, String password);
   Future<void> signOut();
+  Future<void> deleteAccount();
   Future<void> signInWithGoogle();
   Future<void> resetPassword(String email);
 }
@@ -33,6 +37,45 @@ class FirebaseAuthService implements AuthService {
     : _auth = auth ?? FirebaseAuth.instance;
   final FirebaseAuth _auth;
   static Future<void>? _googleInitialization;
+
+  @override
+  Future<void> deleteAccount() => _run(() async {
+    final user = _auth.currentUser;
+    if (user == null) {
+      throw const AuthFailure('Account deletion is unavailable.');
+    }
+    // let the backend identify the account from the firebase session
+    final token = await user.getIdToken();
+    if (token == null) {
+      throw const AuthFailure('Account deletion is unavailable.');
+    }
+    final project = _auth.app.options.projectId;
+    final response = await http
+        .post(
+          Uri.https(
+            'us-central1-$project.cloudfunctions.net',
+            '/deleteAccount',
+          ),
+          headers: {
+            'Authorization': 'Bearer $token',
+            'Content-Type': 'application/json',
+          },
+          body: jsonEncode({'data': null}),
+        )
+        .timeout(const Duration(seconds: 60));
+    // ask the user to sign in again if the session is stale
+    if (response.statusCode == 412 || response.statusCode == 401) {
+      throw const AuthFailure(
+        'Sign out and sign back in before deleting your account.',
+      );
+    }
+    if (response.statusCode != 200 ||
+        !((jsonDecode(response.body) as Map)['result'] == true)) {
+      throw const AuthFailure('Account deletion is unavailable.');
+    }
+    // leave a different account alone if the user switched sessions
+    if (_auth.currentUser?.uid == user.uid) await _auth.signOut();
+  });
   @override
   Stream<Account?> get accountChanges => _auth.authStateChanges().map(
     (user) =>
@@ -59,6 +102,8 @@ class FirebaseAuthService implements AuthService {
         'user-not-found' => 'The email or password is incorrect.',
         'user-disabled' => 'This account has been disabled.',
         'network-request-failed' => 'Check your internet connection and retry.',
+        'requires-recent-login' =>
+          'Sign out and sign back in before deleting your account.',
         'too-many-requests' =>
           'Too many attempts. Please wait before trying again.',
         'operation-not-allowed' =>

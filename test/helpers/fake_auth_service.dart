@@ -12,6 +12,15 @@ class FakeAuthService implements AuthService {
   String? submittedEmail;
   int registrationCalls = 0;
   int googleCalls = 0;
+  int deletionCalls = 0;
+
+  @override
+  Future<void> deleteAccount() async {
+    deletionCalls++;
+    if (failure != null) throw AuthFailure(failure!);
+    emit(null);
+  }
+
   bool cancelGoogle = false;
   final _updates = StreamController<Account?>.broadcast();
   @override

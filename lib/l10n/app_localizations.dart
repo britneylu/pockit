@@ -244,6 +244,9 @@ class AppLocalizations {
     'account.savedCount': '{count} {label} saved',
     'account.signingOut': 'Signing out…',
     'account.signOut': 'Sign out',
+    'account.delete': 'Delete account',
+    'account.deleteTitle': 'Delete your account?',
+    'account.deleteWarning': 'This permanently deletes your account and its saved expenses, budget, categories, and preferences.',
     'account.signOutTitle': 'Sign out?',
     'account.signOutSyncing':
         'Your changes are still syncing. Sign out anyway?',
@@ -441,6 +444,9 @@ class AppLocalizations {
     'account.savedCount': '已保存 {count} 笔支出',
     'account.signingOut': '正在退出…',
     'account.signOut': '退出登录',
+    'account.delete': '删除账户',
+    'account.deleteTitle': '删除您的账户？',
+    'account.deleteWarning': '此操作将永久删除您的账户以及保存的支出、预算、分类和偏好设置。',
     'account.signOutTitle': '退出登录？',
     'account.signOutSyncing': '更改仍在同步，仍要退出吗？',
     'account.signOutQuestion': '退出此账户？',
@@ -467,6 +473,9 @@ class AppLocalizations {
 
   // translate errors and feedback created by viewmodels
   static const _zhMessages = <String, String>{
+    'Account deletion is unavailable.': '暂时无法删除账户。',
+    'Sign out and sign back in before deleting your account.':
+        '请退出并重新登录，然后再删除账户。',
     'Couldn’t load cloud expenses. Check your connection and Firestore access rules, then retry.':
         '无法加载云端支出，请检查网络和 Firestore 权限后重试',
     'Couldn’t load the exchange rate. Check your connection and retry.':

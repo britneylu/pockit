@@ -86,6 +86,7 @@ class AuthViewModel extends ChangeNotifier {
       _run(() => _service.register(email.trim(), password));
   Future<bool> signInWithGoogle() => _run(_service.signInWithGoogle);
   Future<bool> signOut() => _run(_service.signOut);
+  Future<bool> deleteAccount() => _run(_service.deleteAccount);
   Future<bool> resetPassword(String email) => _run(
     () => _service.resetPassword(email.trim()),
     message:
